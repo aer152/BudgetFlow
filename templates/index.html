@@ -1,0 +1,85 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Monthly Budget Calculator</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <a href="/" class="brand">BudgetFlow</a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/history">Budget History</a>
+        <a href="/submit_bill">Bills</a>
+    </div>
+
+</nav>
+
+
+    <h1>Monthly Budget Calculator</h1>
+    <p>Manage your income, expenses, and savings.</p>
+
+{% if error %}
+<div class="error-message">
+    {{ error }}
+</div>
+{% endif %}
+
+    <form action="/dashboard" method="POST">
+
+        <h2>Monthly Income</h2>
+
+        <label>Income ($):</label>
+        <input type="number" name="income" id="income"
+               step="0.01" min="0" required>
+
+        <h2>Monthly Expenses</h2>
+
+        <div id="expense-container">
+
+            <div class="expense-row">
+                <input type="text" value="Rent" 
+                       name="expense_names" required>
+                <input type="number" name="expenses"
+                       step="0.01" min="0" required>
+                <button type="button" class="remove-btn"
+                        onclick="removeExpense(this)">Remove</button>
+            </div>
+
+            <div class="expense-row">
+                <input type="text" value="Car Payment"
+                       name="expense_names" required>
+                <input type="number" name="expenses"
+                       step="0.01" min="0" required>
+                <button type="button" class="remove-btn"
+                        onclick="removeExpense(this)">Remove</button>
+            </div>
+
+        </div>
+
+        <button type="button" onclick="addExpense()">
+            + Add Expense
+        </button>
+
+        <h3>Total Expenses: $<span id="total-expenses">0.00</span></h3>
+
+        <h3>Estimated Savings: $<span id="estimated-savings">0.00</span></h3>
+
+        <button type="submit">Calculate Budget</button>
+
+    </form>
+
+    <a href="/history">View Budget History</a>
+
+    <a href="/submit_bill">Submit a Bill</a>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>

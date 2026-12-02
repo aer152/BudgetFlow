@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Budget Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <a href="/" class="brand">BudgetFlow</a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/history">Budget History</a>
+        <a href="/submit_bill">Bills</a>
+    </div>
+
+</nav>
+
+
+    <h1>Your Monthly Budget</h1>
+    <p>Here is your monthly budget breakdown.</p>
+
+ 
+<div class="summary-cards">
+
+    <div class="summary-card income-card">
+        <h3>Monthly Income</h3>
+        <h2>${{ "{:,.2f}".format(budget["Income"]) }}</h2>
+    </div>
+
+    <div class="summary-card expense-card">
+        <h3>Total Expenses</h3>
+        <h2>${{ "{:,.2f}".format(budget["Total Expenses"]) }}</h2>
+    </div>
+
+    <div class="summary-card saving-card">
+        <h3>Savings</h3>
+
+        {% if budget["Savings"] < 0 %}
+
+            <h2 class="negative">
+                ${{ "{:,.2f}".format(budget["Savings"]) }}
+            </h2>
+
+        {% elif budget["Savings"] > 0 %}
+
+            <h2 class="positive">
+                ${{ "{:,.2f}".format(budget["Savings"]) }}
+            </h2>
+
+        {% else %}
+
+            <h2>$0.00</h2>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+
+<h2>Monthly Savings Rate</h2>
+
+
+<div class="savings-card">
+
+    {% if budget["Savings"] < 0 %}
+
+        <h3 class="negative">
+            {{ "%.1f"|format(savings_rate) }}%
+        </h3>
+
+        <progress value="0" max="100"></progress>
+
+        <p class="negative">
+            You are exceeding your budget!
+        </p>
+
+    {% elif budget["Savings"] > 0 %}
+
+        <h3 class="positive">
+            {{ "%.1f"|format(savings_rate) }}%
+        </h3>
+
+        <progress value="{{ savings_rate }}" max="100"></progress>
+
+        <p class="positive">
+            You are within your budget!
+        </p>
+
+    {% else %}
+
+        <h3>0.0%</h3>
+
+        <progress value="0" max="100"></progress>
+
+        <p>You have no remaining savings.</p>
+
+    {% endif %}
+
+</div>
+
+
+<h2>Monthly Expense Breakdown</h2>
+
+<div class="chart-container">
+    <canvas id="expenseChart"></canvas>
+</div>
+
+    <h2>Individual Expenses</h2>
+
+    <table>
+        <tr>
+            <th>Expense</th>
+            <th>Amount</th>
+        </tr>
+
+        {% for name, amount in expense_details %}
+        <tr>
+            <td>{{ name }}</td>
+            <td>${{ "%.2f"|format(amount) }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="/">Calculate Another Budget</a>
+
+    <a href="/history">View Budget History</a>
+    
+    <a href="/submit_bill">Submit a Bill</a>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+
+   
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+
+    <script id="expense-data" type="application/json">
+        {{ expense_details | tojson }}
+    </script>
+
+    <script src="/static/chart.js"></script>
+
+</body>
+</html>
+
+    
+    <script src="/static/chart.js"></script>
+    
+</body>
+</html>
+
